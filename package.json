@@ -1,0 +1,90 @@
+{
+  "name": "netforge",
+  "displayName": "NetForge — ASP.NET Core + React starter",
+  "description": "Scaffold a production-shaped ASP.NET Core 10 + React 19 app (auth, RBAC, admin, theming) in seconds. Free & MIT; Pro adds multi-tenancy, audit, dashboards, webhooks, search, and more.",
+  "version": "0.1.0",
+  "publisher": "ebenmonney",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Snippets"
+  ],
+  "keywords": [
+    "asp.net core",
+    "react",
+    "starter",
+    "template",
+    "scaffold",
+    "dotnet"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/emonney/netforge-vscode"
+  },
+  "homepage": "https://netforge.ebenmonney.com",
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "netforge.newProject",
+        "title": "New Project",
+        "category": "NetForge"
+      },
+      {
+        "command": "netforge.upgradeToPro",
+        "title": "Upgrade to Pro",
+        "category": "NetForge"
+      },
+      {
+        "command": "netforge.openConfigurator",
+        "title": "Open the Configurator",
+        "category": "NetForge"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "netforge.getStarted",
+        "title": "Get started with NetForge",
+        "description": "Scaffold a production-shaped ASP.NET Core + React app, then explore what Pro adds.",
+        "steps": [
+          {
+            "id": "create",
+            "title": "Create a project",
+            "description": "Scaffold the free, MIT-licensed NetForge Basic — auth, RBAC, admin, theming, and a polished UI, ready to run.\n[Create a NetForge project](command:netforge.newProject)",
+            "media": { "markdown": "walkthroughs/create.md" }
+          },
+          {
+            "id": "run",
+            "title": "Run it",
+            "description": "Start the backend and frontend — it builds and runs on the first try.",
+            "media": { "markdown": "walkthroughs/run.md" }
+          },
+          {
+            "id": "pro",
+            "title": "Unlock Pro",
+            "description": "Multi-tenancy, audit, dashboards, webhooks, search, real-time, and a full demo domain.\n[See what Pro adds](command:netforge.upgradeToPro)",
+            "media": { "markdown": "walkthroughs/pro.md" }
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
+    "watch": "npm run build -- --watch"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}

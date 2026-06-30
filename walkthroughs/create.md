@@ -1,9 +1,16 @@
-# Create a NetForge project
+## Scaffold a NetForge project
 
-Run **NetForge: New Project** from the Command Palette (`Ctrl/Cmd+Shift+P`) — or click the link in the step.
+NetForge gives you a **production-shaped** ASP.NET Core 10 + React 19 app — not a hello-world. The free
+**Community** edition already includes:
 
-You'll choose a project name, an edition, and an optional brand colour. The free **Basic** edition is
-downloaded and unzipped right here in VS Code — no template install, no setup.
+- Cookie auth: register, confirm, sign-in, password reset
+- Roles & fine-grained permissions, with an admin area
+- A polished, responsive UI with light/dark theming
+- Vertical-slice backend + file-system React routes
 
-> **Basic** is everything you need to start: auth, role-based permissions, an admin console, settings,
-> theming, internationalization, and a polished UI in light and dark.
+Run **NetForge: New Project…** from the Command Palette (or the button above), pick **Community**, name it,
+and choose a folder. It scaffolds locally on your machine with `dotnet new` — no sign-in, fully offline.
+
+![The NetForge dashboard](../media/screenshots/dashboard-light.png)
+
+> Needs the **.NET 10 SDK**. The extension installs the `NetForge.Templates` package for you the first time.

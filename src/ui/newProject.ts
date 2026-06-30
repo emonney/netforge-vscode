@@ -1,0 +1,192 @@
+import * as vscode from 'vscode';
+import * as path from 'path';
+import * as fs from 'fs';
+import { URLS } from '../constants';
+import {
+  installTemplate,
+  isTemplateInstalled,
+  meetsMinimumSdk,
+  probeDotnet,
+  scaffold,
+} from '../core/dotnet';
+import { MultiStepInput } from './multiStepInput';
+import { logBlock, output } from './output';
+import { showProShowcase } from './proShowcase';
+
+type Edition = 'community' | 'pro';
+
+interface State {
+  edition?: Edition;
+  name?: string;
+}
+
+const NAME_RE = /^[A-Za-z][A-Za-z0-9_]{0,49}$/;
+
+/** Entry point for the `netforge.newProject` command. */
+export async function newProject(context: vscode.ExtensionContext): Promise<void> {
+  const state: State = {};
+  await MultiStepInput.run((input) => pickEdition(input, state));
+
+  if (!state.edition) return; // cancelled
+  if (state.edition === 'pro') return handlePro(context, state.name);
+  if (!state.name) return; // cancelled before naming
+
+  const target = await pickLocation(state.name);
+  if (!target) return;
+  await createCommunityProject(context, state.name, target);
+}
+
+async function pickEdition(input: MultiStepInput, state: State) {
+  const items: (vscode.QuickPickItem & { edition: Edition })[] = [
+    {
+      edition: 'community',
+      label: '$(verified) Community',
+      description: 'Free & open-source (MIT)',
+      detail: 'Auth, RBAC, an admin area, theming, and a polished UI — scaffolded locally on your machine.',
+    },
+    {
+      edition: 'pro',
+      label: '$(star-full) Pro',
+      description: 'Sponsor-supported',
+      detail: 'Everything in Community plus multi-tenancy, audit, dashboards, webhooks, search, real-time, and a demo domain.',
+    },
+  ];
+  const pick = await input.showQuickPick({
+    title: 'Create a NetForge project',
+    step: 1,
+    totalSteps: 2,
+    placeholder: 'Choose an edition',
+    items,
+    activeItem: items.find((i) => i.edition === state.edition),
+  });
+  state.edition = pick.edition;
+  if (pick.edition === 'community') return (i: MultiStepInput) => inputName(i, state);
+  return undefined;
+}
+
+async function inputName(input: MultiStepInput, state: State) {
+  state.name = await input.showInputBox({
+    title: 'Create a NetForge project',
+    step: 2,
+    totalSteps: 2,
+    value: state.name ?? 'MyApp',
+    prompt: 'Used for the solution, the root namespace, and the folder name.',
+    placeholder: 'MyApp',
+    validate: async (v) =>
+      NAME_RE.test(v.trim())
+        ? undefined
+        : 'Start with a letter; letters, digits, and underscores only (max 50).',
+  });
+}
+
+async function pickLocation(name: string): Promise<string | undefined> {
+  const picked = await vscode.window.showOpenDialog({
+    title: `Choose where to create "${name}"`,
+    canSelectFolders: true,
+    canSelectFiles: false,
+    canSelectMany: false,
+    openLabel: 'Create here',
+  });
+  if (!picked || picked.length === 0) return undefined;
+
+  const target = path.join(picked[0].fsPath, name);
+  if (fs.existsSync(target) && fs.readdirSync(target).length > 0) {
+    await vscode.window.showErrorMessage(
+      `"${target}" already exists and isn't empty. Choose another location or remove it first.`,
+    );
+    return undefined;
+  }
+  return target;
+}
+
+async function createCommunityProject(
+  context: vscode.ExtensionContext,
+  name: string,
+  target: string,
+): Promise<void> {
+  const info = await probeDotnet();
+  if (!info.installed) {
+    const choice = await vscode.window.showErrorMessage(
+      'The .NET SDK isn’t on your PATH. NetForge needs the .NET 10 SDK to scaffold and run.',
+      'Install .NET 10',
+    );
+    if (choice) vscode.env.openExternal(vscode.Uri.parse(URLS.dotnetDownload));
+    return;
+  }
+  if (!meetsMinimumSdk(info)) {
+    const choice = await vscode.window.showWarningMessage(
+      `NetForge targets the .NET 10 SDK, but ${info.version || 'an older version'} is active. Continue anyway?`,
+      'Install .NET 10',
+      'Continue anyway',
+    );
+    if (choice === 'Install .NET 10') {
+      vscode.env.openExternal(vscode.Uri.parse(URLS.dotnetDownload));
+      return;
+    }
+    if (choice !== 'Continue anyway') return;
+  }
+
+  const ok = await vscode.window.withProgress(
+    { location: vscode.ProgressLocation.Notification, title: `Creating ${name}…`, cancellable: false },
+    async (progress) => {
+      if (!(await isTemplateInstalled())) {
+        progress.report({ message: 'Installing the NetForge template…' });
+        const install = await installTemplate();
+        logBlock('dotnet new install NetForge.Templates', install.stdout + install.stderr);
+        if (install.code !== 0) {
+          showFailure('Couldn’t install the NetForge template.', install.stderr || install.stdout);
+          return false;
+        }
+      }
+
+      progress.report({ message: 'Scaffolding the project…' });
+      const result = await scaffold(name, target);
+      logBlock(`dotnet new netforge --name ${name}`, result.stdout + result.stderr);
+      if (result.code !== 0) {
+        showFailure('Couldn’t scaffold the project.', result.stderr || result.stdout);
+        return false;
+      }
+      return true;
+    },
+  );
+  if (!ok) return;
+
+  const uri = vscode.Uri.file(target);
+  const choice = await vscode.window.showInformationMessage(
+    `NetForge Community project "${name}" is ready.`,
+    'Open',
+    'Add to Workspace',
+    'What’s in Pro?',
+  );
+  if (choice === 'Open') {
+    await vscode.commands.executeCommand('vscode.openFolder', uri, { forceNewWindow: false });
+  } else if (choice === 'Add to Workspace') {
+    vscode.workspace.updateWorkspaceFolders(vscode.workspace.workspaceFolders?.length ?? 0, 0, { uri });
+  } else if (choice === 'What’s in Pro?') {
+    showProShowcase(context);
+  }
+}
+
+function showFailure(summary: string, detail: string): void {
+  output().show(true);
+  vscode.window
+    .showErrorMessage(summary, 'Show log')
+    .then((c) => (c === 'Show log' ? output().show(true) : undefined));
+  logBlock('error', detail);
+}
+
+/** Pro is sponsor-gated — its source can't ship locally, so route through the authenticated configurator. */
+async function handlePro(context: vscode.ExtensionContext, name?: string): Promise<void> {
+  const choice = await vscode.window.showInformationMessage(
+    'Pro starters are generated from the configurator after you sign in with GitHub Sponsors. Open it now?',
+    { modal: false },
+    'Open configurator',
+    'What’s in Pro?',
+  );
+  if (choice === 'Open configurator') {
+    const url = name ? `${URLS.configurator}?name=${encodeURIComponent(name)}` : URLS.configurator;
+    vscode.env.openExternal(vscode.Uri.parse(url));
+  } else if (choice === 'What’s in Pro?') {
+    showProShowcase(context);
+  }
+}

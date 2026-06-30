@@ -1,16 +1,16 @@
-# Unlock Pro
+## Unlock Pro
 
-Basic is the free core. **Pro** adds the premium subsystems:
+The Community core is everything you need to start. **Pro** adds the subsystems every line-of-business app
+eventually needs — already wired, tested, and beautiful in light and dark:
 
 - **Multi-tenancy** — tenants, members, invitations, per-tenant branding
-- **Audit trail** — interceptor + read UI + per-entity timeline
-- **Widget dashboard** — drag/resize grid, saved layouts, charts
-- **Global ⌘K search**, **notifications + real-time**, **outgoing webhooks**
-- **2FA · OAuth · sessions**, **file uploads**, **CSV/Excel/PDF**, **background jobs**
-- **PWA · onboarding tour · changelog**, and a full **Sales demo domain**
+- **Audit trail** — change-tracking interceptor, admin log, per-entity timeline
+- **Widget dashboard** — drag/resize grid with saved layouts
+- **Global ⌘K search**, **notifications & real-time**, **outgoing webhooks**
+- **2FA · OAuth · sessions**, **file uploads**, **export/import**, **background jobs**
+- **PWA · onboarding tour · changelog**, and a complete **Sales demo** domain
 
-Any [GitHub Sponsors](https://github.com/sponsors/emonney) amount unlocks the complete feature set and the
-`dotnet new netforge` CLI for offline scaffolding.
+![Dark mode parity on every screen](../media/screenshots/dashboard-dark.png)
 
-Run **NetForge: Upgrade to Pro** to see the full breakdown, or
-[try the live demo](https://demo.netforge.ebenmonney.com) first.
+Any **GitHub Sponsors** tier unlocks the full feature set, the offline CLI, and the private template feed.
+Run **NetForge: What's in Pro?** for the full tour.

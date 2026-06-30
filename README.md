@@ -1,41 +1,56 @@
-# NetForge for VS Code
+<div align="center">
+  <img src="media/icon.png" width="84" alt="NetForge" />
+  <h1>NetForge for VS Code</h1>
+  <p><strong>Scaffold a production-shaped ASP.NET Core 10 + React 19 app in seconds — right from VS Code.</strong></p>
+</div>
 
-Scaffold a **production-shaped ASP.NET Core 10 + React 19** app in seconds — auth, RBAC, an admin console,
-settings, theming, i18n, and a genuinely polished UI in light and dark. **Free & MIT.**
+NetForge is an opinionated, beautiful-out-of-the-box starter for line-of-business apps. This extension lets
+you create one without leaving the editor: pick an edition, name it, and you're running.
+
+![NetForge dashboard](media/screenshots/dashboard-light.png)
 
 ## Features
 
-- **NetForge: New Project** — a quick wizard (name → edition → brand colour) that downloads the free
-  **Basic** starter straight into VS Code and opens it. No template install, no setup.
-- **Brand colour** — pick your accent up front; it themes the whole app (change it later in `/admin/appearance`).
-- **NetForge: Upgrade to Pro** — see exactly what the Pro edition adds.
-- **Get started walkthrough** — create → run → unlock Pro.
-
-## Usage
-
-1. `Ctrl/Cmd+Shift+P` → **NetForge: New Project**
-2. Enter a name, choose **Basic**, optionally pick a brand colour, and select a folder.
-3. The project downloads and opens — then:
-   ```bash
-   cd NetForge.Server && dotnet run      # backend (SQLite by default)
-   cd netforge.client && npm install && npm run dev   # frontend
-   ```
-
-## Basic vs Pro
-
-**Basic** (free, MIT): auth · RBAC · admin · settings · appearance/theming · i18n + RTL · dark mode · health.
-
-**Pro** adds: multi-tenancy · audit trail · widget dashboard · global ⌘K search · notifications + real-time ·
-outgoing webhooks · 2FA/OAuth/sessions · file uploads · CSV/Excel/PDF · background jobs · PWA/tour/changelog ·
-a full Sales demo domain.
-
-Any [GitHub Sponsors](https://github.com/sponsors/emonney) amount unlocks Pro and the offline CLI.
-[Configure your starter](https://netforge.ebenmonney.com) · [Live demo](https://demo.netforge.ebenmonney.com)
+- **NetForge: New Project…** — a guided, multi-step wizard in the Command Palette.
+- **Community scaffolds locally** with `dotnet new` — offline, instant, no sign-in. The extension installs
+  the `NetForge.Templates` package the first time and checks your .NET SDK for you.
+- **A NetForge view** in the activity bar — a launch pad for new projects, the configurator, the live demo,
+  and the docs.
+- **A Pro showcase** — see exactly what the Pro edition unlocks, with screenshots, without leaving VS Code.
+- **A Get Started walkthrough** that takes you from scaffold to running app.
 
 ## Requirements
 
-The generated project needs the **.NET 10 SDK** and **Node.js** to build and run.
+- The [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (for Community scaffolding & running).
+- Node.js is bundled into the workflow by the template; the server starts the React client for you.
+
+## Community vs Pro
+
+| | **Community** (free, MIT) | **Pro** |
+|---|---|---|
+| Auth, RBAC, admin, theming | ✅ | ✅ |
+| Vertical-slice architecture, DataGrid, forms | ✅ | ✅ |
+| Multi-tenancy, audit, dashboards | — | ✅ |
+| Global search, notifications, webhooks | — | ✅ |
+| 2FA/OAuth/sessions, uploads, export/import, jobs | — | ✅ |
+| PWA, tour, changelog, Sales demo domain | — | ✅ |
+
+The **Community** edition is scaffolded locally and is free forever under the MIT license. **Pro** is
+generated from the [configurator](https://netforge.ebenmonney.com) after signing in, and is unlocked by any
+[GitHub Sponsors](https://github.com/sponsors/emonney) tier.
+
+## Getting started
+
+1. Run **NetForge: New Project…** from the Command Palette (`Ctrl/Cmd+Shift+P`).
+2. Choose **Community**, name your app, and pick a folder.
+3. Open the project and run `dotnet run --project NetForge.Server` — that single command starts both the
+   API and the React client.
+
+## Links
+
+- 🌐 [Configurator](https://netforge.ebenmonney.com) · ▶ [Live demo](https://demo.netforge.ebenmonney.com) · 📘 [Docs](https://docs.netforge.ebenmonney.com)
+- 💜 [Sponsor & unlock Pro](https://github.com/sponsors/emonney)
 
 ## License
 
-MIT.
+The extension is MIT-licensed. The Community template it scaffolds is MIT; the Pro edition is sponsor-licensed.

@@ -1,0 +1,49 @@
+// Single source of truth for the URLs, package ids, and marketing copy the extension references.
+
+export const URLS = {
+  configurator: 'https://netforge.ebenmonney.com',
+  demo: 'https://demo.netforge.ebenmonney.com',
+  docs: 'https://docs.netforge.ebenmonney.com',
+  sponsor: 'https://github.com/sponsors/emonney',
+  dotnetDownload: 'https://dotnet.microsoft.com/download/dotnet/10.0',
+} as const;
+
+/** The free, MIT template on nuget.org — `dotnet new install` target for the Community edition. */
+export const TEMPLATE_PACKAGE_ID = 'NetForge.Templates';
+
+/** The `dotnet new` short name the template package registers. */
+export const TEMPLATE_SHORT_NAME = 'netforge';
+
+/** Minimum .NET SDK the template targets. */
+export const MIN_DOTNET_MAJOR = 10;
+
+/** The Pro subsystems — drives the showcase grid (icon is a VS Code codicon id). */
+export interface ProFeature {
+  readonly icon: string;
+  readonly title: string;
+  readonly blurb: string;
+}
+
+export const PRO_FEATURES: readonly ProFeature[] = [
+  { icon: 'organization', title: 'Multi-tenancy', blurb: 'Tenants, members, invitations, per-tenant branding & roles.' },
+  { icon: 'history', title: 'Audit trail', blurb: 'EF change-tracking interceptor, admin log, per-entity timeline.' },
+  { icon: 'dashboard', title: 'Widget dashboard', blurb: 'Drag/resize grid, saved per-user layouts, charts.' },
+  { icon: 'search', title: 'Global ⌘K search', blurb: 'Command palette with provider fan-out across your data.' },
+  { icon: 'bell', title: 'Notifications & real-time', blurb: 'In-app SignalR bell, retention, email delivery.' },
+  { icon: 'plug', title: 'Outgoing webhooks', blurb: 'HMAC-signed delivery, retries, subscriptions admin UI.' },
+  { icon: 'shield', title: '2FA · OAuth · sessions', blurb: 'Advanced auth, account linking, per-device sessions, bearer mode.' },
+  { icon: 'cloud-upload', title: 'File uploads', blurb: 'Avatars, blob storage, Magick.NET image processing.' },
+  { icon: 'table', title: 'Export & import', blurb: 'CSV / Excel / PDF export plus CSV / XLSX import.' },
+  { icon: 'server-process', title: 'Background jobs', blurb: 'Hangfire job server, recurring jobs, dashboard.' },
+  { icon: 'rocket', title: 'PWA · tour · changelog', blurb: 'Installable app shell, onboarding tour, in-app what’s-new.' },
+  { icon: 'package', title: 'Sales demo domain', blurb: 'A complete vertical — catalog, orders, invoices, import/export.' },
+] as const;
+
+/** Screenshots bundled under media/screenshots and shown in the Pro showcase + home view. */
+export const SHOWCASE_SHOTS: readonly { file: string; caption: string }[] = [
+  { file: 'dashboard-light.png', caption: 'Widget dashboard — drag, resize, save layouts' },
+  { file: 'dashboard-dark.png', caption: 'First-class dark mode on every screen' },
+  { file: 'command-palette.png', caption: 'Global ⌘K search across your data' },
+  { file: 'products-desktop.png', caption: 'DataGrid — filter, sort, page, export' },
+  { file: 'settings.png', caption: 'Registry-driven settings & theming' },
+] as const;

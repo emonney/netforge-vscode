@@ -1,17 +1,17 @@
-# Run it
+## Run it — one command
 
-NetForge builds and runs on the first try.
+Open a terminal in the project and run:
 
 ```bash
-# Backend + DB (SQLite by default — zero setup)
-cd NetForge.Server
-dotnet run
-
-# Frontend (second terminal)
-cd netforge.client
-npm install
-npm run dev
+dotnet run --project NetForge.Server
 ```
 
-Sign in with the seeded admin (see `appsettings.Development.json`). PostgreSQL and SQL Server are
-first-class for production — flip one connection string.
+That's it. The server is configured with **SpaProxy**, so `dotnet run` automatically launches the React dev
+server for you — **no second terminal**. On first run it also creates the SQLite database, applies all
+migrations, and seeds a ready-to-use admin account.
+
+When it's up, open the URL it prints and sign in with the seeded admin credentials (shown in the console).
+
+![Global search across your data](../media/screenshots/command-palette.png)
+
+> Frontend and backend hot-reload independently. Stop everything with `Ctrl+C`.

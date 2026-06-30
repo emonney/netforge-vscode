@@ -1,0 +1,71 @@
+// Thin wrappers around the `dotnet` CLI — SDK detection, template install, and scaffolding.
+// Everything here is pure async/exec; the UI layer owns progress, prompts, and error presentation.
+
+import { execFile } from 'child_process';
+import { MIN_DOTNET_MAJOR, TEMPLATE_PACKAGE_ID, TEMPLATE_SHORT_NAME } from '../constants';
+
+export interface ExecResult {
+  code: number;
+  stdout: string;
+  stderr: string;
+}
+
+/** Run a `dotnet` subcommand, capturing output. Never rejects on a non-zero exit — inspect `code`. */
+export function runDotnet(args: string[], cwd?: string): Promise<ExecResult> {
+  return new Promise((resolve) => {
+    execFile(
+      'dotnet',
+      args,
+      { cwd, maxBuffer: 32 * 1024 * 1024, windowsHide: true },
+      (err, stdout, stderr) => {
+        const code = err && typeof (err as NodeJS.ErrnoException).code === 'number'
+          ? ((err as unknown as { code: number }).code)
+          : err
+          ? 1
+          : 0;
+        // ENOENT (dotnet not on PATH) surfaces as a string code; treat as a special sentinel.
+        const enoent = (err as NodeJS.ErrnoException | null)?.code === 'ENOENT';
+        resolve({ code: enoent ? -1 : code, stdout: stdout ?? '', stderr: stderr ?? '' });
+      },
+    );
+  });
+}
+
+export interface DotnetInfo {
+  installed: boolean;
+  /** Major version of the active SDK, or null if it couldn't be parsed. */
+  major: number | null;
+  /** Raw `dotnet --version` output, for diagnostics. */
+  version: string;
+}
+
+/** Probe for the .NET SDK and its major version. */
+export async function probeDotnet(): Promise<DotnetInfo> {
+  const res = await runDotnet(['--version']);
+  if (res.code === -1) return { installed: false, major: null, version: '' };
+  const version = res.stdout.trim();
+  const major = Number.parseInt(version.split('.')[0] ?? '', 10);
+  return { installed: res.code === 0, major: Number.isNaN(major) ? null : major, version };
+}
+
+export function meetsMinimumSdk(info: DotnetInfo): boolean {
+  return info.installed && info.major !== null && info.major >= MIN_DOTNET_MAJOR;
+}
+
+/** True if the `netforge` template short name is already installed. */
+export async function isTemplateInstalled(): Promise<boolean> {
+  const res = await runDotnet(['new', 'list', TEMPLATE_SHORT_NAME]);
+  if (res.code !== 0) return false;
+  // `dotnet new list <name>` prints a table when matched, "No templates installed…" otherwise.
+  return /\b(netforge)\b/i.test(res.stdout) && !/no templates/i.test(res.stdout);
+}
+
+/** Install the free Community template package from nuget.org. */
+export function installTemplate(): Promise<ExecResult> {
+  return runDotnet(['new', 'install', TEMPLATE_PACKAGE_ID]);
+}
+
+/** Scaffold a project into `targetDir` (which dotnet creates). */
+export function scaffold(name: string, targetDir: string): Promise<ExecResult> {
+  return runDotnet(['new', TEMPLATE_SHORT_NAME, '--name', name, '--output', targetDir]);
+}

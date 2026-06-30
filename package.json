@@ -1,17 +1,16 @@
 {
   "name": "netforge",
-  "displayName": "NetForge — ASP.NET Core + React starter",
-  "description": "Scaffold a production-shaped ASP.NET Core 10 + React 19 app (auth, RBAC, admin, theming) in seconds. Free & MIT; Pro adds multi-tenancy, audit, dashboards, webhooks, search, and more.",
-  "version": "0.1.0",
-  "publisher": "ebenmonney",
+  "displayName": "NetForge — ASP.NET Core + React Starter",
+  "description": "Scaffold a production-shaped ASP.NET Core 10 + React 19 app — auth, RBAC, admin, theming — in seconds. Free & MIT; Pro adds multi-tenancy, audit, dashboards, webhooks, global search, real-time, and more.",
+  "version": "1.0.0",
+  "publisher": "adentum",
   "license": "MIT",
-  "icon": "icon.png",
+  "icon": "media/icon.png",
   "engines": {
     "vscode": "^1.90.0"
   },
   "categories": [
-    "Other",
-    "Snippets"
+    "Other"
   ],
   "keywords": [
     "asp.net core",
@@ -19,70 +18,137 @@
     "starter",
     "template",
     "scaffold",
-    "dotnet"
+    "dotnet",
+    "fullstack"
   ],
+  "galleryBanner": {
+    "color": "#0b1020",
+    "theme": "dark"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/emonney/netforge-vscode"
   },
+  "bugs": {
+    "url": "https://github.com/emonney/netforge-vscode/issues"
+  },
   "homepage": "https://netforge.ebenmonney.com",
+  "sponsor": {
+    "url": "https://github.com/sponsors/emonney"
+  },
   "main": "./dist/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
   "contributes": {
     "commands": [
       {
         "command": "netforge.newProject",
-        "title": "New Project",
-        "category": "NetForge"
+        "title": "New Project…",
+        "category": "NetForge",
+        "icon": "$(add)"
       },
       {
-        "command": "netforge.upgradeToPro",
-        "title": "Upgrade to Pro",
-        "category": "NetForge"
+        "command": "netforge.whatsInPro",
+        "title": "What's in Pro?",
+        "category": "NetForge",
+        "icon": "$(star-full)"
       },
       {
         "command": "netforge.openConfigurator",
         "title": "Open the Configurator",
-        "category": "NetForge"
+        "category": "NetForge",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "netforge.openDemo",
+        "title": "Open the Live Demo",
+        "category": "NetForge",
+        "icon": "$(play-circle)"
+      },
+      {
+        "command": "netforge.openDocs",
+        "title": "Documentation",
+        "category": "NetForge",
+        "icon": "$(book)"
       }
     ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "netforge",
+          "title": "NetForge",
+          "icon": "media/netforge.svg"
+        }
+      ]
+    },
+    "views": {
+      "netforge": [
+        {
+          "id": "netforge.home",
+          "name": "NetForge",
+          "type": "webview"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "netforge.newProject",
+          "when": "view == netforge.home",
+          "group": "navigation@1"
+        },
+        {
+          "command": "netforge.whatsInPro",
+          "when": "view == netforge.home",
+          "group": "navigation@2"
+        }
+      ]
+    },
     "walkthroughs": [
       {
         "id": "netforge.getStarted",
         "title": "Get started with NetForge",
-        "description": "Scaffold a production-shaped ASP.NET Core + React app, then explore what Pro adds.",
+        "description": "Scaffold a production-shaped ASP.NET Core + React app, run it with one command, then see what Pro unlocks.",
         "steps": [
           {
             "id": "create",
             "title": "Create a project",
-            "description": "Scaffold the free, MIT-licensed NetForge Basic — auth, RBAC, admin, theming, and a polished UI, ready to run.\n[Create a NetForge project](command:netforge.newProject)",
-            "media": { "markdown": "walkthroughs/create.md" }
+            "description": "Scaffold the free, MIT-licensed NetForge Community edition — auth, RBAC, an admin area, theming, and a polished UI, ready to run.\n[Create a NetForge project](command:netforge.newProject)",
+            "media": {
+              "markdown": "walkthroughs/create.md"
+            }
           },
           {
             "id": "run",
             "title": "Run it",
-            "description": "Start the backend and frontend — it builds and runs on the first try.",
-            "media": { "markdown": "walkthroughs/run.md" }
+            "description": "One command builds and runs the whole stack — the ASP.NET Core server starts the React client for you.\n[See how](command:netforge.openDocs)",
+            "media": {
+              "markdown": "walkthroughs/run.md"
+            }
           },
           {
             "id": "pro",
             "title": "Unlock Pro",
-            "description": "Multi-tenancy, audit, dashboards, webhooks, search, real-time, and a full demo domain.\n[See what Pro adds](command:netforge.upgradeToPro)",
-            "media": { "markdown": "walkthroughs/pro.md" }
+            "description": "Multi-tenancy, audit, dashboards, webhooks, global search, real-time, and a full demo domain — any GitHub Sponsors amount unlocks it.\n[See what Pro adds](command:netforge.whatsInPro)",
+            "media": {
+              "markdown": "walkthroughs/pro.md"
+            }
           }
         ]
       }
     ]
   },
   "scripts": {
-    "vscode:prepublish": "npm run build",
-    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
-    "watch": "npm run build -- --watch"
-  },
-  "dependencies": {
-    "adm-zip": "^0.5.16"
+    "vscode:prepublish": "node esbuild.js --production",
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "vsce package --no-dependencies"
   },
   "devDependencies": {
-    "@types/adm-zip": "^0.5.7",
     "@types/node": "^22.0.0",
     "@types/vscode": "^1.90.0",
     "esbuild": "^0.24.0",

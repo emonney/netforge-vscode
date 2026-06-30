@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="media/icon.png" width="84" alt="NetForge" />
+  <img src="https://raw.githubusercontent.com/emonney/netforge-vscode/HEAD/media/icon.png" width="84" alt="NetForge" />
   <h1>NetForge for VS Code</h1>
   <p><strong>Scaffold a production-shaped ASP.NET Core 10 + React 19 app in seconds — right from VS Code.</strong></p>
 </div>
@@ -7,7 +7,12 @@
 NetForge is an opinionated, beautiful-out-of-the-box starter for line-of-business apps. This extension lets
 you create one without leaving the editor: pick an edition, name it, and you're running.
 
-![NetForge dashboard](media/screenshots/dashboard-light.png)
+![NetForge dashboard](https://raw.githubusercontent.com/emonney/netforge-vscode/HEAD/media/screenshots/dashboard-light.png)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/emonney/netforge-vscode/HEAD/media/screenshots/command-palette.png" width="49%" alt="Global search" />
+  <img src="https://raw.githubusercontent.com/emonney/netforge-vscode/HEAD/media/screenshots/products-desktop.png" width="49%" alt="DataGrid with filtering, sorting, export" />
+</p>
 
 ## Features
 

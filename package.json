@@ -14,12 +14,26 @@
   ],
   "keywords": [
     "asp.net core",
+    "aspnetcore",
     "react",
+    "react 19",
+    "typescript",
+    "vite",
+    "tailwind",
+    "shadcn",
+    "dotnet",
+    ".net",
+    "fullstack",
+    "spa",
+    "web",
     "starter",
     "template",
     "scaffold",
-    "dotnet",
-    "fullstack"
+    "boilerplate",
+    "identity",
+    "rbac",
+    "ef core",
+    "minimal api"
   ],
   "galleryBanner": {
     "color": "#0b1020",

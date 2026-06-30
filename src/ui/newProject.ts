@@ -107,10 +107,12 @@ async function createCommunityProject(
   const info = await probeDotnet();
   if (!info.installed) {
     const choice = await vscode.window.showErrorMessage(
-      'The .NET SDK isn’t on your PATH. NetForge needs the .NET 10 SDK to scaffold and run.',
+      'The .NET SDK isn’t on your PATH. NetForge needs the .NET 10 SDK to scaffold locally — or you can generate the project on the web instead.',
       'Install .NET 10',
+      'Use the web configurator',
     );
-    if (choice) vscode.env.openExternal(vscode.Uri.parse(URLS.dotnetDownload));
+    if (choice === 'Install .NET 10') vscode.env.openExternal(vscode.Uri.parse(URLS.dotnetDownload));
+    else if (choice === 'Use the web configurator') vscode.env.openExternal(vscode.Uri.parse(URLS.configurator));
     return;
   }
   if (!meetsMinimumSdk(info)) {
@@ -168,11 +170,14 @@ async function createCommunityProject(
 }
 
 function showFailure(summary: string, detail: string): void {
+  logBlock('error', detail);
   output().show(true);
   vscode.window
-    .showErrorMessage(summary, 'Show log')
-    .then((c) => (c === 'Show log' ? output().show(true) : undefined));
-  logBlock('error', detail);
+    .showErrorMessage(`${summary} You can generate the project on the web instead.`, 'Open configurator', 'Show log')
+    .then((c) => {
+      if (c === 'Open configurator') vscode.env.openExternal(vscode.Uri.parse(URLS.configurator));
+      else if (c === 'Show log') output().show(true);
+    });
 }
 
 /** Pro is sponsor-gated — its source can't ship locally, so route through the authenticated configurator. */

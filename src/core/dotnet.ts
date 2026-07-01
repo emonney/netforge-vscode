@@ -65,7 +65,18 @@ export function installTemplate(): Promise<ExecResult> {
   return runDotnet(['new', 'install', TEMPLATE_PACKAGE_ID]);
 }
 
+/** Community scaffold choices passed through to the `dotnet new netforge` flags. */
+export interface ScaffoldOptions {
+  database?: string;
+  brandTheme?: string;
+  brandColor?: string;
+}
+
 /** Scaffold a project into `targetDir` (which dotnet creates). */
-export function scaffold(name: string, targetDir: string): Promise<ExecResult> {
-  return runDotnet(['new', TEMPLATE_SHORT_NAME, '--name', name, '--output', targetDir]);
+export function scaffold(name: string, targetDir: string, opts: ScaffoldOptions = {}): Promise<ExecResult> {
+  const args = ['new', TEMPLATE_SHORT_NAME, '--name', name, '--output', targetDir];
+  if (opts.database) args.push('--database', opts.database);
+  if (opts.brandTheme?.trim()) args.push('--brandTheme', opts.brandTheme.trim());
+  if (opts.brandColor?.trim()) args.push('--brandColor', opts.brandColor.trim());
+  return runDotnet(args);
 }

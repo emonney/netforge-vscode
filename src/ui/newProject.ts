@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fs from 'fs';
-import { URLS } from '../constants';
+import { DATABASES, THEMES, URLS } from '../constants';
 import {
   installTemplate,
   isTemplateInstalled,
@@ -18,9 +18,17 @@ type Edition = 'community' | 'pro';
 interface State {
   edition?: Edition;
   name?: string;
+  database?: string;
+  brandTheme?: string;
+  brandColor?: string;
+  completed?: boolean;
 }
 
+const TITLE = 'Create a NetForge project';
+const TOTAL_STEPS = 5;
 const NAME_RE = /^[A-Za-z][A-Za-z0-9_]{0,49}$/;
+// Loose CSS-colour check: hex, an rgb()/hsl() function, or a named colour. Blank = the theme default.
+const CSS_COLOR_RE = /^(#[0-9a-fA-F]{3,8}|(rgb|rgba|hsl|hsla)\(.+\)|[a-zA-Z]+)$/;
 
 /** Entry point for the `netforge.newProject` command. */
 export async function newProject(context: vscode.ExtensionContext): Promise<void> {
@@ -29,11 +37,11 @@ export async function newProject(context: vscode.ExtensionContext): Promise<void
 
   if (!state.edition) return; // cancelled
   if (state.edition === 'pro') return handlePro(context, state.name);
-  if (!state.name) return; // cancelled before naming
+  if (!state.completed || !state.name) return; // cancelled before finishing the wizard
 
   const target = await pickLocation(state.name);
   if (!target) return;
-  await createCommunityProject(context, state.name, target);
+  await createCommunityProject(context, state, target);
 }
 
 async function pickEdition(input: MultiStepInput, state: State) {
@@ -52,9 +60,9 @@ async function pickEdition(input: MultiStepInput, state: State) {
     },
   ];
   const pick = await input.showQuickPick({
-    title: 'Create a NetForge project',
+    title: TITLE,
     step: 1,
-    totalSteps: 2,
+    totalSteps: TOTAL_STEPS,
     placeholder: 'Choose an edition',
     items,
     activeItem: items.find((i) => i.edition === state.edition),
@@ -66,9 +74,9 @@ async function pickEdition(input: MultiStepInput, state: State) {
 
 async function inputName(input: MultiStepInput, state: State) {
   state.name = await input.showInputBox({
-    title: 'Create a NetForge project',
+    title: TITLE,
     step: 2,
-    totalSteps: 2,
+    totalSteps: TOTAL_STEPS,
     value: state.name ?? 'MyApp',
     prompt: 'Used for the solution, the root namespace, and the folder name.',
     placeholder: 'MyApp',
@@ -77,6 +85,56 @@ async function inputName(input: MultiStepInput, state: State) {
         ? undefined
         : 'Start with a letter; letters, digits, and underscores only (max 50).',
   });
+  return (i: MultiStepInput) => pickDatabase(i, state);
+}
+
+async function pickDatabase(input: MultiStepInput, state: State) {
+  const items = DATABASES.map((d) => ({
+    label: d.label,
+    description: d.description,
+    detail: d.detail,
+    value: d.value,
+  }));
+  const pick = await input.showQuickPick({
+    title: TITLE,
+    step: 3,
+    totalSteps: TOTAL_STEPS,
+    placeholder: 'Choose a database (switchable later via Database:Provider)',
+    items,
+    activeItem: items.find((i) => i.value === (state.database ?? 'sqlite')),
+  });
+  state.database = pick.value;
+  return (i: MultiStepInput) => pickTheme(i, state);
+}
+
+async function pickTheme(input: MultiStepInput, state: State) {
+  const items = THEMES.map((t) => ({ label: t.label, description: t.description, value: t.value }));
+  const pick = await input.showQuickPick({
+    title: TITLE,
+    step: 4,
+    totalSteps: TOTAL_STEPS,
+    placeholder: 'Choose a starting theme (change it anytime at /admin/appearance)',
+    items,
+    activeItem: items.find((i) => i.value === (state.brandTheme ?? '')),
+  });
+  state.brandTheme = pick.value;
+  return (i: MultiStepInput) => inputBrandColor(i, state);
+}
+
+async function inputBrandColor(input: MultiStepInput, state: State) {
+  state.brandColor = await input.showInputBox({
+    title: TITLE,
+    step: 5,
+    totalSteps: TOTAL_STEPS,
+    value: state.brandColor ?? '',
+    prompt: 'Optional accent colour — any CSS colour (e.g. #4f46e5). Leave blank for the theme default.',
+    placeholder: '#4f46e5',
+    validate: async (v) => {
+      const t = v.trim();
+      return t === '' || CSS_COLOR_RE.test(t) ? undefined : 'Enter a CSS colour like #4f46e5, or leave it blank.';
+    },
+  });
+  state.completed = true;
 }
 
 async function pickLocation(name: string): Promise<string | undefined> {
@@ -101,9 +159,10 @@ async function pickLocation(name: string): Promise<string | undefined> {
 
 async function createCommunityProject(
   context: vscode.ExtensionContext,
-  name: string,
+  state: State,
   target: string,
 ): Promise<void> {
+  const name = state.name!;
   const info = await probeDotnet();
   if (!info.installed) {
     const choice = await vscode.window.showErrorMessage(
@@ -142,8 +201,15 @@ async function createCommunityProject(
       }
 
       progress.report({ message: 'Scaffolding the project…' });
-      const result = await scaffold(name, target);
-      logBlock(`dotnet new netforge --name ${name}`, result.stdout + result.stderr);
+      const result = await scaffold(name, target, {
+        database: state.database,
+        brandTheme: state.brandTheme,
+        brandColor: state.brandColor,
+      });
+      logBlock(
+        `dotnet new netforge --name ${name} --database ${state.database ?? 'sqlite'}`,
+        result.stdout + result.stderr,
+      );
       if (result.code !== 0) {
         showFailure('Couldn’t scaffold the project.', result.stderr || result.stdout);
         return false;

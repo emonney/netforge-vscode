@@ -17,6 +17,21 @@ export const TEMPLATE_SHORT_NAME = 'netforge';
 /** Minimum .NET SDK the template targets. */
 export const MIN_DOTNET_MAJOR = 10;
 
+/** Community scaffold pickers — mirror the free template's --database / --brandTheme choices (Catalog.cs). */
+export const DATABASES: readonly { value: string; label: string; description: string; detail: string }[] = [
+  { value: 'sqlite', label: 'SQLite', description: 'Recommended default', detail: 'Zero-setup file database; ships EF migrations. Great for dev and small production.' },
+  { value: 'postgres', label: 'PostgreSQL', description: 'Recommended for production', detail: 'Ships a docker-compose.yml for local dev.' },
+  { value: 'sqlserver', label: 'SQL Server', description: 'Enterprise', detail: 'Ships a docker-compose.yml for local dev.' },
+];
+
+export const THEMES: readonly { value: string; label: string; description: string }[] = [
+  { value: '', label: 'Default', description: 'The built-in NetForge theme' },
+  { value: 'zinc', label: 'Zinc', description: 'Neutral, understated' },
+  { value: 'ocean', label: 'Ocean', description: 'Cool blues' },
+  { value: 'forest', label: 'Forest', description: 'Calm greens' },
+  { value: 'sunset', label: 'Sunset', description: 'Warm oranges' },
+];
+
 /** The Pro subsystems — drives the showcase grid (icon is a VS Code codicon id). */
 export interface ProFeature {
   readonly icon: string;

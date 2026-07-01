@@ -2,6 +2,8 @@
 // Everything here is pure async/exec; the UI layer owns progress, prompts, and error presentation.
 
 import { execFile } from 'child_process';
+import * as fs from 'fs';
+import * as path from 'path';
 import { MIN_DOTNET_MAJOR, TEMPLATE_PACKAGE_ID, TEMPLATE_SHORT_NAME } from '../constants';
 
 export interface ExecResult {
@@ -60,9 +62,24 @@ export async function isTemplateInstalled(): Promise<boolean> {
   return /\b(netforge)\b/i.test(res.stdout) && !/no templates/i.test(res.stdout);
 }
 
-/** Install the free Community template package from nuget.org. */
-export function installTemplate(): Promise<ExecResult> {
-  return runDotnet(['new', 'install', TEMPLATE_PACKAGE_ID]);
+/** Locate the version-matched NetForge.Templates.*.nupkg bundled under the extension, if present. */
+export function findBundledTemplate(templatesDir: string): string | undefined {
+  try {
+    const f = fs.readdirSync(templatesDir).find((n) => /^NetForge\.Templates\..+\.nupkg$/i.test(n));
+    return f ? path.join(templatesDir, f) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Install the Community template. With a bundled .nupkg path, install it authoritatively (--force) so
+ * the offline, version-matched template wins over any stale nuget.org copy; otherwise fetch from nuget.
+ */
+export function installTemplate(source?: string): Promise<ExecResult> {
+  return source
+    ? runDotnet(['new', 'install', source, '--force'])
+    : runDotnet(['new', 'install', TEMPLATE_PACKAGE_ID]);
 }
 
 /** Community scaffold choices passed through to the `dotnet new netforge` flags. */

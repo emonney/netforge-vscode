@@ -3,6 +3,7 @@ import * as path from 'path';
 import * as fs from 'fs';
 import { DATABASES, THEMES, URLS } from '../constants';
 import {
+  findBundledTemplate,
   installTemplate,
   isTemplateInstalled,
   meetsMinimumSdk,
@@ -190,10 +191,16 @@ async function createCommunityProject(
   const ok = await vscode.window.withProgress(
     { location: vscode.ProgressLocation.Notification, title: `Creating ${name}…`, cancellable: false },
     async (progress) => {
-      if (!(await isTemplateInstalled())) {
-        progress.report({ message: 'Installing the NetForge template…' });
-        const install = await installTemplate();
-        logBlock('dotnet new install NetForge.Templates', install.stdout + install.stderr);
+      // Prefer the bundled, version-matched .nupkg (offline + guarantees the flags the wizard passes
+      // exist); install it authoritatively every run. Fall back to nuget.org only if none is bundled.
+      const bundled = findBundledTemplate(path.join(context.extensionPath, 'templates'));
+      if (bundled || !(await isTemplateInstalled())) {
+        progress.report({ message: bundled ? 'Preparing the NetForge template…' : 'Installing the NetForge template…' });
+        const install = await installTemplate(bundled);
+        logBlock(
+          bundled ? `dotnet new install ${path.basename(bundled)} --force` : 'dotnet new install NetForge.Templates',
+          install.stdout + install.stderr,
+        );
         if (install.code !== 0) {
           showFailure('Couldn’t install the NetForge template.', install.stderr || install.stdout);
           return false;

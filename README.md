@@ -6,8 +6,8 @@
 
 NetForge is an opinionated, **AI-ready**, beautiful-out-of-the-box starter for line-of-business apps — built to
 be extended by AI or by you. Its vertical-slice architecture and clear conventions let an AI assistant add a
-whole feature from a single prompt. This extension lets you create one without leaving the editor: pick an
-edition, name it, and you're running.
+whole feature from a single prompt, and keep the result readable enough for **you** to review at a glance. This
+extension lets you create one without leaving the editor: pick an edition, name it, and you're running.
 
 ![NetForge dashboard](https://raw.githubusercontent.com/emonney/netforge-vscode/HEAD/media/screenshots/dashboard-light.png)
 

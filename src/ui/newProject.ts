@@ -112,7 +112,7 @@ async function createCommunityProject(
       'Use the web configurator',
     );
     if (choice === 'Install .NET 10') vscode.env.openExternal(vscode.Uri.parse(URLS.dotnetDownload));
-    else if (choice === 'Use the web configurator') vscode.env.openExternal(vscode.Uri.parse(URLS.configurator));
+    else if (choice === 'Use the web configurator') vscode.env.openExternal(vscode.Uri.parse(configuratorUrl('basic', name)));
     return;
   }
   if (!meetsMinimumSdk(info)) {
@@ -180,6 +180,13 @@ function showFailure(summary: string, detail: string): void {
     });
 }
 
+/** Build a configurator deep link that preselects the edition and (if known) the project name. */
+function configuratorUrl(edition: 'pro' | 'basic', name?: string): string {
+  const params = new URLSearchParams({ edition });
+  if (name?.trim()) params.set('name', name.trim());
+  return `${URLS.configurator}?${params.toString()}`;
+}
+
 /** Pro is sponsor-gated — its source can't ship locally, so route through the authenticated configurator. */
 async function handlePro(context: vscode.ExtensionContext, name?: string): Promise<void> {
   const choice = await vscode.window.showInformationMessage(
@@ -189,8 +196,7 @@ async function handlePro(context: vscode.ExtensionContext, name?: string): Promi
     'What’s in Pro?',
   );
   if (choice === 'Open configurator') {
-    const url = name ? `${URLS.configurator}?name=${encodeURIComponent(name)}` : URLS.configurator;
-    vscode.env.openExternal(vscode.Uri.parse(url));
+    vscode.env.openExternal(vscode.Uri.parse(configuratorUrl('pro', name)));
   } else if (choice === 'What’s in Pro?') {
     showProShowcase(context);
   }

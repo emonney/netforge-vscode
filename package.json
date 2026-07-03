@@ -2,7 +2,7 @@
   "name": "netforge",
   "displayName": "NetForge — ASP.NET Core + React Starter",
   "description": "Scaffold a production-shaped, AI-ready ASP.NET Core 10 + React 19 app — built to be extended by AI or by you. Auth, RBAC, admin, theming. Free & MIT; Pro adds multi-tenancy, audit, dashboards, webhooks, search, real-time, and more.",
-  "version": "1.0.0",
+  "version": "1.4.0",
   "publisher": "adentum",
   "license": "MIT",
   "icon": "media/icon.png",

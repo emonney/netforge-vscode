@@ -1,5 +1,7 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/emonney/netforge-vscode/HEAD/media/icon.png" width="84" alt="NetForge" />
+  <img src="https://raw.githubusercontent.com/emonney/netforge-vscode/HEAD/media/icon.png" height="80" alt="NetForge" />
+  <img src="https://raw.githubusercontent.com/emonney/netforge-vscode/HEAD/media/sep-x.png" height="80" alt="×" />
+  <img src="https://raw.githubusercontent.com/emonney/netforge-vscode/HEAD/media/vscode.png" height="80" alt="Visual Studio Code" />
   <h1>NetForge for VS Code</h1>
   <p><strong>Scaffold a production-shaped ASP.NET Core 10 + React 19 app in seconds — right from VS Code.</strong></p>
 </div>
@@ -7,7 +9,7 @@
 NetForge is an opinionated, **AI-ready**, beautiful-out-of-the-box starter for line-of-business apps — built to
 be extended by AI or by you. Its vertical-slice architecture and clear conventions let an AI assistant add a
 whole feature from a single prompt, and keep the result readable enough for **you** to review at a glance. This
-extension lets you create one without leaving the editor: pick an edition, name it, and you're running.
+extension lets you create one without leaving the editor: pick an edition, database, theme, and accent colour, name it, and you're running.
 
 ![NetForge dashboard](https://raw.githubusercontent.com/emonney/netforge-vscode/HEAD/media/screenshots/dashboard-light.png)
 
@@ -18,7 +20,7 @@ extension lets you create one without leaving the editor: pick an edition, name 
 
 ## Features
 
-- **NetForge: New Project…** — a guided, multi-step wizard in the Command Palette.
+- **NetForge: New Project…** — a guided wizard in the Command Palette (edition, database, theme, accent colour).
 - **Community scaffolds locally** with `dotnet new` — offline, instant, no sign-in. The extension installs
   the `NetForge.Templates` package the first time and checks your .NET SDK for you.
 - **A NetForge view** in the activity bar — a launch pad for new projects, the configurator, the live demo,
@@ -49,7 +51,7 @@ generated from the [configurator](https://netforge.ebenmonney.com) after signing
 ## Getting started
 
 1. Run **NetForge: New Project…** from the Command Palette (`Ctrl/Cmd+Shift+P`).
-2. Choose **Community**, name your app, and pick a folder.
+2. Choose **Community**, pick your database / theme / accent colour, name your app, and pick a folder.
 3. Open the project and run `dotnet run --project NetForge.Server` — that single command starts both the
    API and the React client.
 

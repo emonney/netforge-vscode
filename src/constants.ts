@@ -17,7 +17,12 @@ export const TEMPLATE_SHORT_NAME = 'netforge';
 /** Minimum .NET SDK the template targets. */
 export const MIN_DOTNET_MAJOR = 10;
 
-/** Community scaffold pickers — mirror the free template's --database / --brandTheme choices (Catalog.cs). */
+/** Community scaffold pickers — mirror the free template's --frontend / --database / --brandTheme choices (Catalog.cs). */
+export const FRONTENDS: readonly { value: string; label: string; description: string; detail: string }[] = [
+  { value: 'react', label: 'React', description: 'React 19 + Vite', detail: 'React 19, Vite, Tailwind v4, shadcn/ui. The default flavour.' },
+  { value: 'angular', label: 'Angular', description: 'Angular 22 + Material', detail: 'Angular 22 with Angular Material (Material Design 3). Same ASP.NET Core backend.' },
+];
+
 export const DATABASES: readonly { value: string; label: string; description: string; detail: string }[] = [
   { value: 'sqlite', label: 'SQLite', description: 'Recommended default', detail: 'Zero-setup file database; ships EF migrations. Great for dev and small production.' },
   { value: 'postgres', label: 'PostgreSQL', description: 'Recommended for production', detail: 'Ships a docker-compose.yml for local dev.' },

@@ -1,8 +1,8 @@
 {
   "name": "netforge",
-  "displayName": "NetForge — ASP.NET Core + React Starter",
-  "description": "Scaffold a production-shaped, AI-ready ASP.NET Core 10 + React 19 app — built to be extended by AI or by you. Auth, RBAC, admin, theming. Free & MIT; Pro adds multi-tenancy, audit, dashboards, webhooks, search, real-time, and more.",
-  "version": "1.4.0",
+  "displayName": "NetForge — ASP.NET Core + React / Angular Starter",
+  "description": "Scaffold a production-shaped, AI-ready ASP.NET Core 10 app with a React 19 or Angular 22 frontend — built to be extended by AI or by you. Auth, RBAC, admin, theming. Free & MIT; Pro adds multi-tenancy, audit, dashboards, webhooks, search, real-time, and more.",
+  "version": "1.5.0",
   "publisher": "adentum",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -17,6 +17,8 @@
     "aspnetcore",
     "react",
     "react 19",
+    "angular",
+    "angular 22",
     "typescript",
     "vite",
     "tailwind",
@@ -125,7 +127,7 @@
       {
         "id": "netforge.getStarted",
         "title": "Get started with NetForge",
-        "description": "Scaffold a production-shaped ASP.NET Core + React app, run it with one command, then see what Pro unlocks.",
+        "description": "Scaffold a production-shaped ASP.NET Core + React or Angular app, run it with one command, then see what Pro unlocks.",
         "steps": [
           {
             "id": "create",

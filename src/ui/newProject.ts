@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
 import * as fs from 'fs';
-import { DATABASES, THEMES, URLS } from '../constants';
+import { DATABASES, FRONTENDS, THEMES, URLS } from '../constants';
 import {
   findBundledTemplate,
   installTemplate,
@@ -19,6 +19,7 @@ type Edition = 'community' | 'pro';
 interface State {
   edition?: Edition;
   name?: string;
+  frontend?: string;
   database?: string;
   brandTheme?: string;
   brandColor?: string;
@@ -26,7 +27,7 @@ interface State {
 }
 
 const TITLE = 'Create a NetForge project';
-const TOTAL_STEPS = 5;
+const TOTAL_STEPS = 6;
 const NAME_RE = /^[A-Za-z][A-Za-z0-9_]{0,49}$/;
 // Loose CSS-colour check: hex, an rgb()/hsl() function, or a named colour. Blank = the theme default.
 const CSS_COLOR_RE = /^(#[0-9a-fA-F]{3,8}|(rgb|rgba|hsl|hsla)\(.+\)|[a-zA-Z]+)$/;
@@ -86,6 +87,25 @@ async function inputName(input: MultiStepInput, state: State) {
         ? undefined
         : 'Start with a letter; letters, digits, and underscores only (max 50).',
   });
+  return (i: MultiStepInput) => pickFrontend(i, state);
+}
+
+async function pickFrontend(input: MultiStepInput, state: State) {
+  const items = FRONTENDS.map((f) => ({
+    label: f.label,
+    description: f.description,
+    detail: f.detail,
+    value: f.value,
+  }));
+  const pick = await input.showQuickPick({
+    title: TITLE,
+    step: 3,
+    totalSteps: TOTAL_STEPS,
+    placeholder: 'Choose a frontend stack (same ASP.NET Core backend either way)',
+    items,
+    activeItem: items.find((i) => i.value === (state.frontend ?? 'react')),
+  });
+  state.frontend = pick.value;
   return (i: MultiStepInput) => pickDatabase(i, state);
 }
 
@@ -98,7 +118,7 @@ async function pickDatabase(input: MultiStepInput, state: State) {
   }));
   const pick = await input.showQuickPick({
     title: TITLE,
-    step: 3,
+    step: 4,
     totalSteps: TOTAL_STEPS,
     placeholder: 'Choose a database (switchable later via Database:Provider)',
     items,
@@ -112,7 +132,7 @@ async function pickTheme(input: MultiStepInput, state: State) {
   const items = THEMES.map((t) => ({ label: t.label, description: t.description, value: t.value }));
   const pick = await input.showQuickPick({
     title: TITLE,
-    step: 4,
+    step: 5,
     totalSteps: TOTAL_STEPS,
     placeholder: 'Choose a starting theme (change it anytime at /admin/appearance)',
     items,
@@ -125,7 +145,7 @@ async function pickTheme(input: MultiStepInput, state: State) {
 async function inputBrandColor(input: MultiStepInput, state: State) {
   state.brandColor = await input.showInputBox({
     title: TITLE,
-    step: 5,
+    step: 6,
     totalSteps: TOTAL_STEPS,
     value: state.brandColor ?? '',
     prompt: 'Optional accent colour — any CSS colour (e.g. #4f46e5). Leave blank for the theme default.',
@@ -209,12 +229,13 @@ async function createCommunityProject(
 
       progress.report({ message: 'Scaffolding the project…' });
       const result = await scaffold(name, target, {
+        frontend: state.frontend,
         database: state.database,
         brandTheme: state.brandTheme,
         brandColor: state.brandColor,
       });
       logBlock(
-        `dotnet new netforge --name ${name} --database ${state.database ?? 'sqlite'}`,
+        `dotnet new netforge --name ${name} --frontend ${state.frontend ?? 'react'} --database ${state.database ?? 'sqlite'}`,
         result.stdout + result.stderr,
       );
       if (result.code !== 0) {

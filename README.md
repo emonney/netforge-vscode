@@ -3,13 +3,13 @@
   <img src="https://raw.githubusercontent.com/emonney/netforge-vscode/HEAD/media/sep-x.png" height="80" alt="×" />
   <img src="https://raw.githubusercontent.com/emonney/netforge-vscode/HEAD/media/vscode.png" height="80" alt="Visual Studio Code" />
   <h1>NetForge for VS Code</h1>
-  <p><strong>Scaffold a production-shaped ASP.NET Core 10 + React 19 app in seconds — right from VS Code.</strong></p>
+  <p><strong>Scaffold a production-shaped ASP.NET Core 10 app — with a React 19 or Angular 22 frontend — in seconds, right from VS Code.</strong></p>
 </div>
 
 NetForge is an opinionated, **AI-ready**, beautiful-out-of-the-box starter for line-of-business apps — built to
 be extended by AI or by you. Its vertical-slice architecture and clear conventions let an AI assistant add a
 whole feature from a single prompt, and keep the result readable enough for **you** to review at a glance. This
-extension lets you create one without leaving the editor: pick an edition, database, theme, and accent colour, name it, and you're running.
+extension lets you create one without leaving the editor: pick an edition, frontend (React or Angular), database, theme, and accent colour, name it, and you're running.
 
 ![NetForge dashboard](https://raw.githubusercontent.com/emonney/netforge-vscode/HEAD/media/screenshots/dashboard-light.png)
 
@@ -20,7 +20,7 @@ extension lets you create one without leaving the editor: pick an edition, datab
 
 ## Features
 
-- **NetForge: New Project…** — a guided wizard in the Command Palette (edition, database, theme, accent colour).
+- **NetForge: New Project…** — a guided wizard in the Command Palette (edition, frontend, database, theme, accent colour).
 - **Community scaffolds locally** with `dotnet new` — offline, instant, no sign-in. The extension installs
   the `NetForge.Templates` package the first time and checks your .NET SDK for you.
 - **A NetForge view** in the activity bar — a launch pad for new projects, the configurator, the live demo,
@@ -31,7 +31,7 @@ extension lets you create one without leaving the editor: pick an edition, datab
 ## Requirements
 
 - The [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (for Community scaffolding & running).
-- Node.js is bundled into the workflow by the template; the server starts the React client for you.
+- Node.js is bundled into the workflow by the template; the server starts the React (or Angular) client for you.
 
 ## Community vs Pro
 

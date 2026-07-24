@@ -49,7 +49,7 @@ export class HomeViewProvider implements vscode.WebviewViewProvider {
 </head>
 <body>
   <div class="head"><img src="${logo}" alt="" /><b>NetForge</b></div>
-  <p class="sub">A production-shaped ASP.NET Core 10 + React 19 starter.</p>
+  <p class="sub">A production-shaped ASP.NET Core 10 + React 19 or Angular 22 starter.</p>
 
   <button class="primary" data-cmd="netforge.newProject"><span class="ico">＋</span>New Project…</button>
   <button class="item" data-cmd="netforge.whatsInPro"><span class="ico">★</span>What's in Pro?</button>

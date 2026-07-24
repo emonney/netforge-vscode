@@ -84,6 +84,7 @@ export function installTemplate(source?: string): Promise<ExecResult> {
 
 /** Community scaffold choices passed through to the `dotnet new netforge` flags. */
 export interface ScaffoldOptions {
+  frontend?: string;
   database?: string;
   brandTheme?: string;
   brandColor?: string;
@@ -92,6 +93,8 @@ export interface ScaffoldOptions {
 /** Scaffold a project into `targetDir` (which dotnet creates). */
 export function scaffold(name: string, targetDir: string, opts: ScaffoldOptions = {}): Promise<ExecResult> {
   const args = ['new', TEMPLATE_SHORT_NAME, '--name', name, '--output', targetDir];
+  // React is the template default, so only pass the flag for the non-default (Angular) choice.
+  if (opts.frontend && opts.frontend !== 'react') args.push('--frontend', opts.frontend);
   if (opts.database) args.push('--database', opts.database);
   if (opts.brandTheme?.trim()) args.push('--brandTheme', opts.brandTheme.trim());
   if (opts.brandColor?.trim()) args.push('--brandColor', opts.brandColor.trim());

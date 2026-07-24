@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+- **Choose your frontend** — the New Project wizard now offers **React 19 + Vite** or **Angular 22 + Material (MD3)** for Community scaffolds. The ASP.NET Core backend is identical either way; the picker passes `--frontend` to `dotnet new netforge`.
+
 ## 1.0.0
 
 First public release.

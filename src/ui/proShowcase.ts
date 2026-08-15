@@ -108,9 +108,11 @@ function render(webview: vscode.Webview, extensionUri: vscode.Uri): string {
   <span class="badge">◆ NetForge Pro</span>
   <h1>Build the whole back-office, not just the login page.</h1>
   <p class="lede">You're building on the free, MIT-licensed Community core. Pro adds the subsystems every
-    line-of-business app eventually needs — already wired, tested, and beautiful in light and dark.</p>
+    line-of-business app eventually needs — already wired, tested, and beautiful in light and dark. Get Pro
+    with a plan, or have AI build the whole app for you — a real senior developer backs every build.</p>
   <div class="cta">
-    <button class="primary" data-open="${URLS.sponsor}">Sponsor &amp; unlock Pro</button>
+    <button class="primary" data-open="${URLS.pricing}">Get Pro</button>
+    <button class="ghost" data-open="${URLS.aiBuild}">Have AI build it</button>
     <button class="ghost" data-open="${URLS.demo}">Try the live demo</button>
     <button class="ghost" data-open="${URLS.configurator}">Open the configurator</button>
     <button class="ghost" id="startCommunity">Start a free Community project</button>
@@ -122,9 +124,10 @@ function render(webview: vscode.Webview, extensionUri: vscode.Uri): string {
   <h2>What Pro unlocks</h2>
   <ul class="features">${features}</ul>
 
-  <p class="foot">The Community edition stays free &amp; MIT, forever. Pro is unlocked by any
-    <a data-open="${URLS.sponsor}">GitHub Sponsors</a> tier — and includes the offline CLI and the
-    private template feed. Questions? <a data-open="${URLS.docs}">Read the docs</a>.</p>
+  <p class="foot">The Community edition stays free &amp; MIT, forever. Pro is a paid plan on the
+    <a data-open="${URLS.configurator}">configurator</a> — and includes the offline CLI and the private
+    template feed. No lock-in: you download a standard app and host it anywhere. Questions?
+    <a data-open="${URLS.docs}">Read the docs</a>.</p>
 </div>
 <script nonce="${nonce}">
   const vscode = acquireVsCodeApi();

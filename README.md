@@ -45,8 +45,10 @@ extension lets you create one without leaving the editor: pick an edition, front
 | PWA, tour, changelog, Sales demo domain | — | ✅ |
 
 The **Community** edition is scaffolded locally and is free forever under the MIT license. **Pro** is
-generated from the [configurator](https://netforge.ebenmonney.com) after signing in, and is unlocked by any
-[GitHub Sponsors](https://github.com/sponsors/emonney) tier.
+generated from the [configurator](https://netforge.ebenmonney.com) after you sign in and get a Pro plan.
+Prefer not to build it by hand? Describe your app in plain language and
+[**AI builds it for you**](https://netforge.ebenmonney.com/ai) — with a real senior developer backing every
+build. Configure it or let AI build it; either way you download a standard app you fully own, with no lock-in.
 
 ## Getting started
 
@@ -58,8 +60,8 @@ generated from the [configurator](https://netforge.ebenmonney.com) after signing
 ## Links
 
 - 🌐 [Configurator](https://netforge.ebenmonney.com) · ▶ [Live demo](https://demo.netforge.ebenmonney.com) · 📘 [Docs](https://docs.netforge.ebenmonney.com)
-- 💜 [Sponsor & unlock Pro](https://github.com/sponsors/emonney)
+- 🤖 [Have AI build it](https://netforge.ebenmonney.com/ai) · ✨ [Get Pro](https://netforge.ebenmonney.com/pricing)
 
 ## License
 
-The extension is MIT-licensed. The Community template it scaffolds is MIT; the Pro edition is sponsor-licensed.
+The extension is MIT-licensed. The Community template it scaffolds is MIT; the Pro edition is commercially licensed.

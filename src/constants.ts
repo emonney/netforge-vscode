@@ -4,7 +4,8 @@ export const URLS = {
   configurator: 'https://netforge.ebenmonney.com',
   demo: 'https://demo.netforge.ebenmonney.com',
   docs: 'https://docs.netforge.ebenmonney.com',
-  sponsor: 'https://github.com/sponsors/emonney',
+  pricing: 'https://netforge.ebenmonney.com/pricing',
+  aiBuild: 'https://netforge.ebenmonney.com/ai',
   dotnetDownload: 'https://dotnet.microsoft.com/download/dotnet/10.0',
 } as const;
 

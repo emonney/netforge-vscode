@@ -57,8 +57,8 @@ async function pickEdition(input: MultiStepInput, state: State) {
     {
       edition: 'pro',
       label: '$(star-full) Pro',
-      description: 'Sponsor-supported',
-      detail: 'Everything in Community plus multi-tenancy, audit, dashboards, webhooks, search, real-time, and a demo domain.',
+      description: 'Paid plan',
+      detail: 'Everything in Community plus multi-tenancy, audit, dashboards, webhooks, search, real-time, and a demo domain. Get it with a Pro plan — or have AI build the whole app for you.',
     },
   ];
   const pick = await input.showQuickPick({
@@ -281,16 +281,19 @@ function configuratorUrl(edition: 'pro' | 'basic', name?: string): string {
   return `${URLS.configurator}?${params.toString()}`;
 }
 
-/** Pro is sponsor-gated — its source can't ship locally, so route through the authenticated configurator. */
+/** Pro is a paid plan — its source can't ship locally, so route through the authenticated configurator. */
 async function handlePro(context: vscode.ExtensionContext, name?: string): Promise<void> {
   const choice = await vscode.window.showInformationMessage(
-    'Pro starters are generated from the configurator after you sign in with GitHub Sponsors. Open it now?',
+    'Pro starters come from the configurator after you sign in and get a Pro plan — or have AI build the whole app for you. What would you like to do?',
     { modal: false },
     'Open configurator',
+    'Have AI build it',
     'What’s in Pro?',
   );
   if (choice === 'Open configurator') {
     vscode.env.openExternal(vscode.Uri.parse(configuratorUrl('pro', name)));
+  } else if (choice === 'Have AI build it') {
+    vscode.env.openExternal(vscode.Uri.parse(URLS.aiBuild));
   } else if (choice === 'What’s in Pro?') {
     showProShowcase(context);
   }

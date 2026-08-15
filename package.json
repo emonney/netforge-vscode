@@ -148,7 +148,7 @@
           {
             "id": "pro",
             "title": "Unlock Pro",
-            "description": "Multi-tenancy, audit, dashboards, webhooks, global search, real-time, and a full demo domain — any GitHub Sponsors amount unlocks it.\n[See what Pro adds](command:netforge.whatsInPro)",
+            "description": "Multi-tenancy, audit, dashboards, webhooks, global search, real-time, and a full demo domain — get it with a Pro plan, or have AI build the whole app for you.\n[See what Pro adds](command:netforge.whatsInPro)",
             "media": {
               "markdown": "walkthroughs/pro.md"
             }

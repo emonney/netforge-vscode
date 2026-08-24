@@ -114,7 +114,7 @@ function render(webview: vscode.Webview, extensionUri: vscode.Uri): string {
     <button class="primary" data-open="${URLS.pricing}">Get Pro</button>
     <button class="ghost" data-open="${URLS.aiBuild}">Have AI build it</button>
     <button class="ghost" data-open="${URLS.demo}">Try the live demo</button>
-    <button class="ghost" data-open="${URLS.configurator}">Open the configurator</button>
+    <button class="ghost" data-open="${URLS.configure}">Open the configurator</button>
     <button class="ghost" id="startCommunity">Start a free Community project</button>
   </div>
 
@@ -125,7 +125,7 @@ function render(webview: vscode.Webview, extensionUri: vscode.Uri): string {
   <ul class="features">${features}</ul>
 
   <p class="foot">The Community edition stays free &amp; MIT, forever. Pro is a paid plan on the
-    <a data-open="${URLS.configurator}">configurator</a> — and includes the offline CLI and the private
+    <a data-open="${URLS.configure}">configurator</a> — and includes the offline CLI and the private
     template feed. No lock-in: you download a standard app and host it anywhere. Questions?
     <a data-open="${URLS.docs}">Read the docs</a>.</p>
 </div>

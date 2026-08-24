@@ -269,7 +269,7 @@ function showFailure(summary: string, detail: string): void {
   vscode.window
     .showErrorMessage(`${summary} You can generate the project on the web instead.`, 'Open configurator', 'Show log')
     .then((c) => {
-      if (c === 'Open configurator') vscode.env.openExternal(vscode.Uri.parse(URLS.configurator));
+      if (c === 'Open configurator') vscode.env.openExternal(vscode.Uri.parse(URLS.configure));
       else if (c === 'Show log') output().show(true);
     });
 }
@@ -278,7 +278,7 @@ function showFailure(summary: string, detail: string): void {
 function configuratorUrl(edition: 'pro' | 'basic', name?: string): string {
   const params = new URLSearchParams({ edition });
   if (name?.trim()) params.set('name', name.trim());
-  return `${URLS.configurator}?${params.toString()}`;
+  return `${URLS.configurator}?${params.toString()}#configure`;
 }
 
 /** Pro is a paid plan — its source can't ship locally, so route through the authenticated configurator. */

@@ -56,7 +56,7 @@ export class HomeViewProvider implements vscode.WebviewViewProvider {
 
   <div class="sep"></div>
   <div class="links">
-    <button class="item" data-open="${URLS.configurator}"><span class="ico">⚙</span>Open the configurator</button>
+    <button class="item" data-open="${URLS.configure}"><span class="ico">⚙</span>Open the configurator</button>
     <button class="item" data-open="${URLS.demo}"><span class="ico">▶</span>Live demo</button>
     <button class="item" data-open="${URLS.docs}"><span class="ico">📘</span>Documentation</button>
   </div>

@@ -10,7 +10,7 @@ export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
     vscode.commands.registerCommand('netforge.newProject', () => newProject(context)),
     vscode.commands.registerCommand('netforge.whatsInPro', () => showProShowcase(context)),
-    vscode.commands.registerCommand('netforge.openConfigurator', () => openExternal(URLS.configurator)),
+    vscode.commands.registerCommand('netforge.openConfigurator', () => openExternal(URLS.configure)),
     vscode.commands.registerCommand('netforge.openDemo', () => openExternal(URLS.demo)),
     vscode.commands.registerCommand('netforge.openDocs', () => openExternal(URLS.docs)),
     vscode.window.registerWebviewViewProvider(

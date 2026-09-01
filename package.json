@@ -2,7 +2,7 @@
   "name": "netforge",
   "displayName": "NetForge — ASP.NET Core + React / Angular Starter",
   "description": "Scaffold a production-shaped, AI-ready ASP.NET Core 10 app with a React 19 or Angular 22 frontend — built to be extended by AI or by you. Auth, RBAC, admin, theming. Free & MIT; Pro adds multi-tenancy, audit, dashboards, webhooks, search, real-time, and more.",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "publisher": "adentum",
   "license": "MIT",
   "icon": "media/icon.png",

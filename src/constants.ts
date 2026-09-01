@@ -5,7 +5,7 @@ export const URLS = {
   // The configurator deep-linked to its configure pane rather than its AI pitch — what every
   // "open the configurator" affordance points at. `configurator` stays the bare base for query building.
   configure: 'https://netforge.ebenmonney.com/#configure',
-  demo: 'https://demo.netforge.ebenmonney.com',
+  demo: 'https://netforge-react.ebenmonney.com',
   docs: 'https://docs.netforge.ebenmonney.com',
   pricing: 'https://netforge.ebenmonney.com/pricing',
   aiBuild: 'https://netforge.ebenmonney.com/ai',

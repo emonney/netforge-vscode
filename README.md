@@ -59,7 +59,7 @@ build. Configure it or let AI build it; either way you download a standard app y
 
 ## Links
 
-- 🌐 [Configurator](https://netforge.ebenmonney.com/#configure) · ▶ [Live demo](https://demo.netforge.ebenmonney.com) · 📘 [Docs](https://docs.netforge.ebenmonney.com)
+- 🌐 [Configurator](https://netforge.ebenmonney.com/#configure) · ▶ [Live demo](https://netforge-react.ebenmonney.com) · 📘 [Docs](https://docs.netforge.ebenmonney.com)
 - 🤖 [Have AI build it](https://netforge.ebenmonney.com/ai) · ✨ [Get Pro](https://netforge.ebenmonney.com/pricing)
 
 ## License

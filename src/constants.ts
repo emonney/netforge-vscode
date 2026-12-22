@@ -28,7 +28,7 @@ export const FRONTENDS: readonly { value: string; label: string; description: st
 ];
 
 export const DATABASES: readonly { value: string; label: string; description: string; detail: string }[] = [
-  { value: 'sqlite', label: 'SQLite', description: 'Recommended default', detail: 'Zero-setup file database; ships EF migrations. Great for dev and small production.' },
+  { value: 'sqlite', label: 'SQLite', description: 'Recommended default', detail: 'Zero-setup file database. Great for dev and small production.' },
   { value: 'postgres', label: 'PostgreSQL', description: 'Recommended for production', detail: 'Ships a docker-compose.yml for local dev.' },
   { value: 'sqlserver', label: 'SQL Server', description: 'Enterprise', detail: 'Ships a docker-compose.yml for local dev.' },
 ];

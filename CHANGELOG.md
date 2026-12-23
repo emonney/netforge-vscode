@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1
+
+- **Bundled template updated to NetForge 1.6.1.** New projects with the Angular client install on Node 22: `npm install` crashed with the npm version that comes with it.
+
 ## 1.6.0
 
 - **Bundled template updated to NetForge 1.6.0.** Every new project now starts with an EF Core migration for the database you pick (SQLite, PostgreSQL or SQL Server), holding exactly the tables it uses, so your first `dotnet ef migrations add` contains only your own change.

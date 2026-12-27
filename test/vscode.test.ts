@@ -30,6 +30,8 @@ export async function run(): Promise<void> {
       console.log(`FAIL ${name}\n${error instanceof Error ? error.stack : error}`);
     }
   }
+  // MSBuild leaves helpers running for 15 minutes. They hold on to VS Code's output, and the run would wait for them.
+  await dotnet('build-server', 'shutdown', '--msbuild');
   if (failed) throw new Error(`${failed} of ${tests.length} failed, starting from a ${start} store`);
 }
 
@@ -103,7 +105,7 @@ function dotnet(...args: string[]): Promise<{ code: number; words: string }> {
 function entries(): string[] {
   const file = path.join(process.env.DOTNET_CLI_HOME!, '.templateengine/packages.json');
   if (!existsSync(file)) return [];
-  return JSON.parse(readFileSync(file, 'utf8')).Packages
+  return JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')).Packages // some SDKs write a byte order mark
     .map((p: { Details: { PackageId: string; Version: string } }) => p.Details).filter((d: { PackageId: string }) => d.PackageId === 'NetForge.Templates').map((d: { Version: string }) => d.Version);
 }
 

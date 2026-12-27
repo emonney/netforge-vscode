@@ -1,8 +1,9 @@
 # Changelog
 
-## 1.6.5
+## 1.6.6
 
-- **Bundled template updated to NetForge 1.6.5**, with fixes to sign-in, account security, and running behind a proxy.
+- **Bundled template updated to NetForge 1.6.6**, with fixes to sign-in, account security, and running behind a proxy.
+- You can sign in to a project with an underscore in its name, and an Angular project has a guide for AI assistants about its own client.
 - Every project after the first is created too. The wizard keeps one copy of the template; before, each project added another, and from the second one on `dotnet new` stopped with an error.
 - Angular projects start in the accent colour you choose. Until now only React ones did. The wizard asks for a theme only for React, which is where the themes are.
 - The guides now say which Node.js you need, where to find the first admin account, and how you get Pro.

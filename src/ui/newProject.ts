@@ -223,7 +223,7 @@ async function createCommunityProject(
         progress.report({ message: bundled ? 'Preparing the NetForge template…' : 'Installing the NetForge template…' });
         const install = await installTemplate(bundled);
         logBlock(
-          bundled ? `dotnet new install ${path.basename(bundled)} --force` : 'dotnet new install NetForge.Templates',
+          bundled ? `dotnet new install ${path.basename(bundled)}` : 'dotnet new install NetForge.Templates',
           install.stdout + install.stderr,
         );
         if (install.code !== 0) {

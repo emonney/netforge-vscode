@@ -73,13 +73,18 @@ export function findBundledTemplate(templatesDir: string): string | undefined {
 }
 
 /**
- * Install the Community template. With a bundled .nupkg path, install it authoritatively (--force) so
- * the offline, version-matched template wins over any stale nuget.org copy; otherwise fetch from nuget.
+ * Install the Community template. A bundled .nupkg takes the place of every copy that's there, so the offline,
+ * version-matched template is the one used. Installing it on top (which --force allows) adds a second entry for
+ * the same package, and with two of them every `dotnet new netforge` fails, in a terminal as well.
  */
-export function installTemplate(source?: string): Promise<ExecResult> {
-  return source
-    ? runDotnet(['new', 'install', source, '--force'])
-    : runDotnet(['new', 'install', TEMPLATE_PACKAGE_ID]);
+export async function installTemplate(source?: string): Promise<ExecResult> {
+  if (!source) return runDotnet(['new', 'install', TEMPLATE_PACKAGE_ID]);
+
+  for (let i = 0; i < 20; i++) {
+    const removed = await runDotnet(['new', 'uninstall', TEMPLATE_PACKAGE_ID]);
+    if (removed.code !== 0) break; // none left
+  }
+  return runDotnet(['new', 'install', source]);
 }
 
 /** Community scaffold choices passed through to the `dotnet new netforge` flags. */

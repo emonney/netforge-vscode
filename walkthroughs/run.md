@@ -1,9 +1,9 @@
 ## Run it — one command
 
-Open a terminal in the project and run:
+Open a terminal in the project and run this, with your project's name for `MyApp`:
 
 ```bash
-dotnet run --project NetForge.Server
+dotnet run --project MyApp.Server
 ```
 
 That's it. The server is configured with **SpaProxy**, so `dotnet run` installs the client's

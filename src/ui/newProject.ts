@@ -122,7 +122,7 @@ async function pickDatabase(input: MultiStepInput, state: State) {
     title: TITLE,
     step: 4,
     totalSteps: totalSteps(state),
-    placeholder: 'Choose a database (switchable later via Database:Provider)',
+    placeholder: 'Choose a database (changing it later takes some work)',
     items,
     activeItem: items.find((i) => i.value === (state.database ?? 'sqlite')),
   });

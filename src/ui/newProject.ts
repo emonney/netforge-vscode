@@ -77,7 +77,7 @@ async function pickEdition(input: MultiStepInput, state: State) {
 }
 
 async function inputName(input: MultiStepInput, state: State) {
-  state.name = await input.showInputBox({
+  const typed = await input.showInputBox({
     title: TITLE,
     step: 2,
     totalSteps: totalSteps(state),
@@ -89,6 +89,7 @@ async function inputName(input: MultiStepInput, state: State) {
         ? undefined
         : 'Start with a letter; letters, digits, and underscores only (max 50).',
   });
+  state.name = typed.trim();
   return (i: MultiStepInput) => pickFrontend(i, state);
 }
 

@@ -51,7 +51,7 @@ source of a standard app that you own and can host anywhere, with no lock-in. Bo
 ## Getting started
 
 1. Run **NetForge: New Project…** from the Command Palette (`Ctrl/Cmd+Shift+P`).
-2. Choose **Community**, pick your frontend / database / accent colour, name your app, and pick a folder.
+2. Choose **Community**, name your app, pick your frontend / database / theme / accent colour, and pick a folder.
 3. Open the project and run `dotnet run --project MyApp.Server`, with your project's name for `MyApp`. That single
    command starts both the API and the client.
 

@@ -7,7 +7,7 @@
 // Everything stays in .vscode-test/: the VS Code it downloads, its settings, the template stores and the projects.
 
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -44,6 +44,19 @@ for (const [name, data] of readZip(vsix)) {
 }
 await bundle('vscode.test.ts', join(extension, 'test/index.js'));
 
+// What people had before, for the stores that aren't fresh. Once for all of them, and again when the network fails.
+const older = join(out, 'NetForge.Templates.1.6.3.nupkg');
+for (let tries = 1; !existsSync(older); tries++) {
+  try {
+    const answer = await fetch('https://api.nuget.org/v3-flatcontainer/netforge.templates/1.6.3/netforge.templates.1.6.3.nupkg');
+    if (!answer.ok) throw new Error(`nuget.org answers ${answer.status}`);
+    writeFileSync(older, Buffer.from(await answer.arrayBuffer()));
+  } catch (error) {
+    if (tries === 5) throw error;
+    await new Promise((resolve) => setTimeout(resolve, tries * 3000));
+  }
+}
+
 let failed = false;
 for (const store of stores.length ? stores : ['fresh', 'updated', 'broken']) {
   // A short path: VS Code's socket and an Angular project's files have to fit in it.
@@ -57,6 +70,7 @@ for (const store of stores.length ? stores : ['fresh', 'updated', 'broken']) {
       launchArgs: ['--disable-extensions', '--disable-workspace-trust', '--skip-welcome', '--skip-release-notes', `--user-data-dir=${join(work, 'data')}`, `--extensions-dir=${join(work, 'extensions')}`],
       extensionTestsEnv: {
         NETFORGE_STORE: store,
+        NETFORGE_OLDER: older,
         NETFORGE_WORK: work,
         DOTNET_CLI_HOME: join(work, 'store'),
         DOTNET_CLI_UI_LANGUAGE: 'en',

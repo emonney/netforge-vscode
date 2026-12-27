@@ -6,7 +6,7 @@
 
 import * as assert from 'assert/strict';
 import { execFile } from 'child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync } from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
 
@@ -110,12 +110,8 @@ function entries(): string[] {
 async function prepareStore() {
   assert.deepEqual(entries(), [], 'the store should be empty at the start');
   if (start === 'fresh') return;
-  const old = path.join(work, 'NetForge.Templates.1.6.3.nupkg');
-  const answer = await fetch('https://api.nuget.org/v3-flatcontainer/netforge.templates/1.6.3/netforge.templates.1.6.3.nupkg');
-  assert.ok(answer.ok, `nuget.org answers ${answer.status}`);
-  writeFileSync(old, Buffer.from(await answer.arrayBuffer()));
   // What the extension did in 1.6.3, once for every project.
-  for (let i = 0; i < (start === 'broken' ? 2 : 1); i++) await dotnet('new', 'install', old, '--force');
+  for (let i = 0; i < (start === 'broken' ? 2 : 1); i++) await dotnet('new', 'install', process.env.NETFORGE_OLDER!, '--force');
   assert.deepEqual(entries(), start === 'broken' ? ['1.6.3', '1.6.3'] : ['1.6.3']);
 }
 

@@ -6,12 +6,13 @@ Open a terminal in the project and run:
 dotnet run --project NetForge.Server
 ```
 
-That's it. The server is configured with **SpaProxy**, so `dotnet run` automatically launches the React dev
-server for you — **no second terminal**. On first run it also creates the SQLite database, applies all
-migrations, and seeds a ready-to-use admin account.
+That's it. The server is configured with **SpaProxy**, so `dotnet run` installs the client's
+packages the first time and starts it for you — **no second terminal**. On first run it also creates the
+database, applies all migrations, and seeds a ready-to-use admin account.
 
-When it's up, open the URL it prints and sign in with the seeded admin credentials (shown in the console).
+When it's up, open the URL it prints and sign in with the seeded admin account; its e-mail address and
+password are in the project's `README.md`.
 
 ![Global search across your data](../media/screenshots/command-palette.png)
 
-> Frontend and backend hot-reload independently. Stop everything with `Ctrl+C`.
+> The client reloads as you edit it. It needs **Node.js**: 22.12 or newer for React, 22.22 or newer for Angular.

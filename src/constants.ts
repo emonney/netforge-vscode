@@ -2,13 +2,11 @@
 
 export const URLS = {
   configurator: 'https://netforge.ebenmonney.com',
-  // The configurator deep-linked to its configure pane rather than its AI pitch — what every
-  // "open the configurator" affordance points at. `configurator` stays the bare base for query building.
+  // Deep-linked to the pane where you choose — what every "open the configurator" affordance points at. `configurator` stays the bare base for query building.
   configure: 'https://netforge.ebenmonney.com/#configure',
   demo: 'https://netforge-react.ebenmonney.com',
-  docs: 'https://docs.netforge.ebenmonney.com',
+  docs: 'https://docs.ebenmonney.com/netforge/',
   pricing: 'https://netforge.ebenmonney.com/pricing',
-  aiBuild: 'https://netforge.ebenmonney.com/ai',
   dotnetDownload: 'https://dotnet.microsoft.com/download/dotnet/10.0',
 } as const;
 
@@ -55,7 +53,7 @@ export const PRO_FEATURES: readonly ProFeature[] = [
   { icon: 'search', title: 'Global ⌘K search', blurb: 'Command palette with provider fan-out across your data.' },
   { icon: 'bell', title: 'Notifications & real-time', blurb: 'In-app SignalR bell, retention, email delivery.' },
   { icon: 'plug', title: 'Outgoing webhooks', blurb: 'HMAC-signed delivery, retries, subscriptions admin UI.' },
-  { icon: 'shield', title: '2FA · OAuth · sessions', blurb: 'Advanced auth, account linking, per-device sessions, bearer mode.' },
+  { icon: 'shield', title: '2FA · OAuth · sessions', blurb: 'Two-step sign-in, external logins, account linking, per-device sessions.' },
   { icon: 'cloud-upload', title: 'File uploads', blurb: 'Avatars, blob storage, Magick.NET image processing.' },
   { icon: 'table', title: 'Export & import', blurb: 'CSV / Excel / PDF export plus CSV / XLSX import.' },
   { icon: 'server-process', title: 'Background jobs', blurb: 'Hangfire job server, recurring jobs, dashboard.' },

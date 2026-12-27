@@ -7,7 +7,7 @@
 NetForge is an opinionated, **AI-ready**, beautiful-out-of-the-box starter for line-of-business apps — built to
 be extended by AI or by you. Its vertical-slice architecture and clear conventions let an AI assistant add a
 whole feature from a single prompt, and keep the result readable enough for **you** to review at a glance. This
-extension lets you create one without leaving the editor: pick an edition, frontend (React or Angular), database, theme, and accent colour, name it, and you're running.
+extension lets you create one without leaving the editor: pick an edition, frontend (React or Angular), database, and accent colour, name it, and you're running.
 
 ![NetForge dashboard](https://raw.githubusercontent.com/emonney/netforge-vscode/HEAD/media/screenshots/dashboard-light.png)
 
@@ -18,7 +18,7 @@ extension lets you create one without leaving the editor: pick an edition, front
 
 ## Features
 
-- **NetForge: New Project…** — a guided wizard in the Command Palette (edition, frontend, database, theme, accent colour).
+- **NetForge: New Project…** — a guided wizard in the Command Palette (edition, frontend, database, accent colour, and a theme for React).
 - **Community scaffolds locally** with `dotnet new` — offline, instant, no sign-in. The extension installs
   the `NetForge.Templates` package the first time and checks your .NET SDK for you.
 - **A NetForge view** in the activity bar — a launch pad for new projects, the configurator, the live demo,
@@ -29,7 +29,7 @@ extension lets you create one without leaving the editor: pick an edition, front
 ## Requirements
 
 - The [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (for Community scaffolding & running).
-- Node.js is bundled into the workflow by the template; the server starts the React (or Angular) client for you.
+- [Node.js](https://nodejs.org) 22.12 or newer for React, 22.22 or newer for Angular. The server installs the client's packages and starts it for you.
 
 ## Community vs Pro
 
@@ -43,22 +43,21 @@ extension lets you create one without leaving the editor: pick an edition, front
 | PWA, tour, changelog, Sales demo domain | — | ✅ |
 
 The **Community** edition is scaffolded locally and is free forever under the MIT license. **Pro** is
-generated from the [configurator](https://netforge.ebenmonney.com/#configure) after you sign in and get a Pro plan.
-Prefer not to build it by hand? Describe your app in plain language and
-[**AI builds it for you**](https://netforge.ebenmonney.com/ai) — with a real senior developer backing every
-build. Configure it or let AI build it; either way you download a standard app you fully own, with no lock-in.
+a paid license ([what it includes](https://netforge.ebenmonney.com/pricing)): you pick your modules in the
+[configurator](https://netforge.ebenmonney.com/#configure), sign in, and download the project. Either way you get the
+source of a standard app that you own and can host anywhere, with no lock-in. Both come with written conventions
+(`CLAUDE.md` and `AGENTS.md`), so the AI assistant you already use can work in them.
 
 ## Getting started
 
 1. Run **NetForge: New Project…** from the Command Palette (`Ctrl/Cmd+Shift+P`).
-2. Choose **Community**, pick your database / theme / accent colour, name your app, and pick a folder.
+2. Choose **Community**, pick your frontend / database / accent colour, name your app, and pick a folder.
 3. Open the project and run `dotnet run --project NetForge.Server` — that single command starts both the
    API and the React client.
 
 ## Links
 
-- 🌐 [Configurator](https://netforge.ebenmonney.com/#configure) · ▶ [Live demo](https://netforge-react.ebenmonney.com) · 📘 [Docs](https://docs.netforge.ebenmonney.com)
-- 🤖 [Have AI build it](https://netforge.ebenmonney.com/ai) · ✨ [Get Pro](https://netforge.ebenmonney.com/pricing)
+- 🌐 [Configurator](https://netforge.ebenmonney.com/#configure) · ▶ [Live demo](https://netforge-react.ebenmonney.com) · 📘 [Docs](https://docs.ebenmonney.com/netforge/) · ✨ [Get Pro](https://netforge.ebenmonney.com/pricing)
 
 ## License
 

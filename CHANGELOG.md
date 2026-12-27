@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.6.5
+
+- **Bundled template updated to NetForge 1.6.5**, with fixes to sign-in, account security, and running behind a proxy.
+- Angular projects start in the accent colour you choose. Until now only React ones did. The wizard asks for a theme only for React, which is where the themes are.
+- The guides now say which Node.js you need, where to find the first admin account, and how you get Pro.
+
+## 1.6.3
+
+- **Bundled template updated to NetForge 1.6.3.**
+
+## 1.6.2
+
+- **Bundled template updated to NetForge 1.6.2.**
+
 ## 1.6.1
 
 - **Bundled template updated to NetForge 1.6.1.** New projects with the Angular client install on Node 22: `npm install` crashed with the npm version that comes with it.

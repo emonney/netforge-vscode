@@ -27,9 +27,11 @@ interface State {
 }
 
 const TITLE = 'Create a NetForge project';
-const TOTAL_STEPS = 6;
+/** Angular has no theme step: the curated themes are the React client's. */
+const totalSteps = (state: State) => (state.frontend === 'angular' ? 5 : 6);
 const NAME_RE = /^[A-Za-z][A-Za-z0-9_]{0,49}$/;
 // Loose CSS-colour check: hex, an rgb()/hsl() function, or a named colour. Blank = the theme default.
+const HEX_RE = /^#[0-9a-fA-F]{6}$/;
 const CSS_COLOR_RE = /^(#[0-9a-fA-F]{3,8}|(rgb|rgba|hsl|hsla)\(.+\)|[a-zA-Z]+)$/;
 
 /** Entry point for the `netforge.newProject` command. */
@@ -57,14 +59,14 @@ async function pickEdition(input: MultiStepInput, state: State) {
     {
       edition: 'pro',
       label: '$(star-full) Pro',
-      description: 'Paid plan',
-      detail: 'Everything in Community plus multi-tenancy, audit, dashboards, webhooks, search, real-time, and a demo domain. Get it with a Pro plan — or have AI build the whole app for you.',
+      description: 'Paid license',
+      detail: 'Adds multi-tenancy, audit, dashboards, webhooks, search and more — made in the web configurator.',
     },
   ];
   const pick = await input.showQuickPick({
     title: TITLE,
     step: 1,
-    totalSteps: TOTAL_STEPS,
+    totalSteps: totalSteps(state),
     placeholder: 'Choose an edition',
     items,
     activeItem: items.find((i) => i.edition === state.edition),
@@ -78,7 +80,7 @@ async function inputName(input: MultiStepInput, state: State) {
   state.name = await input.showInputBox({
     title: TITLE,
     step: 2,
-    totalSteps: TOTAL_STEPS,
+    totalSteps: totalSteps(state),
     value: state.name ?? 'MyApp',
     prompt: 'Used for the solution, the root namespace, and the folder name.',
     placeholder: 'MyApp',
@@ -100,7 +102,7 @@ async function pickFrontend(input: MultiStepInput, state: State) {
   const pick = await input.showQuickPick({
     title: TITLE,
     step: 3,
-    totalSteps: TOTAL_STEPS,
+    totalSteps: totalSteps(state),
     placeholder: 'Choose a frontend stack (same ASP.NET Core backend either way)',
     items,
     activeItem: items.find((i) => i.value === (state.frontend ?? 'react')),
@@ -119,13 +121,15 @@ async function pickDatabase(input: MultiStepInput, state: State) {
   const pick = await input.showQuickPick({
     title: TITLE,
     step: 4,
-    totalSteps: TOTAL_STEPS,
+    totalSteps: totalSteps(state),
     placeholder: 'Choose a database (switchable later via Database:Provider)',
     items,
     activeItem: items.find((i) => i.value === (state.database ?? 'sqlite')),
   });
   state.database = pick.value;
-  return (i: MultiStepInput) => pickTheme(i, state);
+  if (state.frontend !== 'angular') return (i: MultiStepInput) => pickTheme(i, state);
+  state.brandTheme = undefined;
+  return (i: MultiStepInput) => inputBrandColor(i, state);
 }
 
 async function pickTheme(input: MultiStepInput, state: State) {
@@ -133,8 +137,8 @@ async function pickTheme(input: MultiStepInput, state: State) {
   const pick = await input.showQuickPick({
     title: TITLE,
     step: 5,
-    totalSteps: TOTAL_STEPS,
-    placeholder: 'Choose a starting theme (change it anytime at /admin/appearance)',
+    totalSteps: totalSteps(state),
+    placeholder: 'Choose a starting theme',
     items,
     activeItem: items.find((i) => i.value === (state.brandTheme ?? '')),
   });
@@ -143,16 +147,17 @@ async function pickTheme(input: MultiStepInput, state: State) {
 }
 
 async function inputBrandColor(input: MultiStepInput, state: State) {
+  const angular = state.frontend === 'angular';
   state.brandColor = await input.showInputBox({
     title: TITLE,
-    step: 6,
-    totalSteps: TOTAL_STEPS,
+    step: totalSteps(state),
+    totalSteps: totalSteps(state),
     value: state.brandColor ?? '',
-    prompt: 'Optional accent colour — any CSS colour (e.g. #4f46e5). Leave blank for the theme default.',
+    prompt: `Optional accent colour — ${angular ? 'six hex digits' : 'any CSS colour'} (e.g. #4f46e5). Leave blank for the default.`,
     placeholder: '#4f46e5',
     validate: async (v) => {
       const t = v.trim();
-      return t === '' || CSS_COLOR_RE.test(t) ? undefined : 'Enter a CSS colour like #4f46e5, or leave it blank.';
+      return t === '' || (angular ? HEX_RE : CSS_COLOR_RE).test(t) ? undefined : 'Enter a colour like #4f46e5, or leave it blank.';
     },
   });
   state.completed = true;
@@ -281,19 +286,16 @@ function configuratorUrl(edition: 'pro' | 'basic', name?: string): string {
   return `${URLS.configurator}?${params.toString()}#configure`;
 }
 
-/** Pro is a paid plan — its source can't ship locally, so route through the authenticated configurator. */
+/** Pro is a paid license — its source can't ship locally, so route through the authenticated configurator. */
 async function handlePro(context: vscode.ExtensionContext, name?: string): Promise<void> {
   const choice = await vscode.window.showInformationMessage(
-    'Pro starters come from the configurator after you sign in and get a Pro plan — or have AI build the whole app for you. What would you like to do?',
+    'You make a Pro project in the web configurator: pick your modules, sign in, and download the source. It needs a Pro license.',
     { modal: false },
     'Open configurator',
-    'Have AI build it',
     'What’s in Pro?',
   );
   if (choice === 'Open configurator') {
     vscode.env.openExternal(vscode.Uri.parse(configuratorUrl('pro', name)));
-  } else if (choice === 'Have AI build it') {
-    vscode.env.openExternal(vscode.Uri.parse(URLS.aiBuild));
   } else if (choice === 'What’s in Pro?') {
     showProShowcase(context);
   }

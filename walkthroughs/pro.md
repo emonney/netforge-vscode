@@ -12,6 +12,5 @@ eventually needs — already wired, tested, and beautiful in light and dark:
 
 ![Dark mode parity on every screen](../media/screenshots/dashboard-dark.png)
 
-Get Pro with a plan on the configurator to unlock the full feature set, the offline CLI, and the private
-template feed — or skip the setup and have **AI build the whole app for you**, with a real senior developer
-backing every build. Run **NetForge: What's in Pro?** for the full tour.
+Pro is a paid license. Pick your modules in the configurator and download the source, or use the CLI and the
+private template feed that come with it. Run **NetForge: What's in Pro?** for the full tour.

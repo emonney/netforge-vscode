@@ -2,7 +2,7 @@
   "name": "netforge",
   "displayName": "NetForge — ASP.NET Core + React / Angular Starter",
   "description": "Scaffold a production-shaped, AI-ready ASP.NET Core 10 app with a React 19 or Angular 22 frontend — built to be extended by AI or by you. Auth, RBAC, admin, theming. Free & MIT; Pro adds multi-tenancy, audit, dashboards, webhooks, search, real-time, and more.",
-  "version": "1.6.3",
+  "version": "1.6.5",
   "publisher": "adentum",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -140,7 +140,7 @@
           {
             "id": "run",
             "title": "Run it",
-            "description": "One command builds and runs the whole stack — the ASP.NET Core server starts the React client for you.\n[See how](command:netforge.openDocs)",
+            "description": "One command builds and runs the whole stack — the ASP.NET Core server starts the client for you.\n[See how](command:netforge.openDocs)",
             "media": {
               "markdown": "walkthroughs/run.md"
             }
@@ -148,7 +148,7 @@
           {
             "id": "pro",
             "title": "Unlock Pro",
-            "description": "Multi-tenancy, audit, dashboards, webhooks, global search, real-time, and a full demo domain — get it with a Pro plan, or have AI build the whole app for you.\n[See what Pro adds](command:netforge.whatsInPro)",
+            "description": "Multi-tenancy, audit, dashboards, webhooks, global search, real-time, and a full demo domain. Pick your modules in the configurator and download the source.\n[See what Pro adds](command:netforge.whatsInPro)",
             "media": {
               "markdown": "walkthroughs/pro.md"
             }

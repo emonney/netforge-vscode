@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.7
+
+- **Bundled template updated to NetForge 1.6.7.** Pages fit the screen with long names too, on a phone and on a desktop. Angular's fonts and icons come with the app. The guides in a new project are about the front end and the database you picked.
+- A space typed after the project's name is left out. Before, it became part of the project's name and folder.
+
 ## 1.6.6
 
 - **Bundled template updated to NetForge 1.6.6**, with fixes to sign-in, account security, and running behind a proxy.

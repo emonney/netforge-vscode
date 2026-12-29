@@ -73,6 +73,7 @@ for (const store of stores.length ? stores : ['fresh', 'updated', 'broken']) {
         NETFORGE_OLDER: older,
         NETFORGE_WORK: work,
         DOTNET_CLI_HOME: join(work, 'store'),
+        DOTNET_ADD_GLOBAL_TOOLS_TO_PATH: 'false', // or .NET adds each new home to the user's PATH in Windows, for good
         DOTNET_CLI_UI_LANGUAGE: 'en',
         DOTNET_CLI_TELEMETRY_OPTOUT: '1',
         DOTNET_GENERATE_ASPNET_CERTIFICATE: 'false',
